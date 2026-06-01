@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-dark-bg text-white antialiased;
+  }
+  ::selection {
+    background: #D4AF3740;
+    color: #D4AF37;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4AF3760;
+    border-radius: 3px;
+  }
+}
+
+/* Admin slider */
+.geo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+.geo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #D4AF37;
+  cursor: pointer;
+  box-shadow: 0 0 6px #D4AF3760;
+}
+.geo-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #D4AF37;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 6px #D4AF3760;
+}
+
+/* Dark color-scheme for native selects and date inputs */
+select,
+input[type='date'] {
+  color-scheme: dark;
+}
+
+@layer utilities {
+  .gold-gradient {
+    background: linear-gradient(135deg, #EAC84E, #D4AF37, #A8890A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gold-border-glow {
+    box-shadow: 0 0 0 1px #D4AF3740, 0 8px 32px #D4AF3715;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-gold/40;
+  }
+}
