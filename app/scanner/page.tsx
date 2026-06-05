@@ -138,7 +138,7 @@ function ScannerNav() {
           <nav className="hidden md:flex items-center gap-6">
             <Link href="/dashboard" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">GeoFeed</Link>
             <Link href="/scanner" className="text-sm font-medium text-white border-b border-gold pb-0.5">Scanner</Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">Markets</Link>
+            <Link href="/markets" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">Markets</Link>
             <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">Watchlist</Link>
           </nav>
           <div className="hidden md:flex items-center gap-3">
@@ -440,7 +440,7 @@ export default function ScannerPage() {
   const total = holdings.reduce((s, h) => s + h.value, 0)
 
   return (
-    <div className="min-h-screen bg-dark-bg text-white">
+    <div className="min-h-screen text-white">
       <ScannerNav />
 
       <main className="pt-16">

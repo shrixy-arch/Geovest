@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
+import MacroMarketOverview from '@/components/MacroMarketOverview'
 import {
   getAllBriefs,
   getAllBriefsFromSupabase,
@@ -188,7 +189,7 @@ function DashboardNavbar() {
             <Link href="/scanner" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
               Scanner
             </Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="/markets" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
               Markets
             </Link>
             <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
@@ -235,7 +236,7 @@ function DashboardNavbar() {
           <Link href="/scanner" onClick={() => setOpen(false)} className="text-sm font-medium text-gray-300 hover:text-gold transition-colors">
             Scanner
           </Link>
-          <Link href="#" onClick={() => setOpen(false)} className="text-sm font-medium text-gray-300 hover:text-gold transition-colors">
+          <Link href="/markets" onClick={() => setOpen(false)} className="text-sm font-medium text-gray-300 hover:text-gold transition-colors">
             Markets
           </Link>
           <Link href="#" onClick={() => setOpen(false)} className="text-sm font-medium text-gray-300 hover:text-gold transition-colors">
@@ -473,7 +474,7 @@ export default function DashboardPage() {
   const allBullish = [...new Set(displayBriefs.flatMap((b) => b.bullish))]
 
   return (
-    <div className="min-h-screen bg-dark-bg text-white">
+    <div className="min-h-screen text-white">
       <DashboardNavbar />
 
       <main className="pt-16 pb-0">
@@ -648,6 +649,10 @@ export default function DashboardPage() {
               </Widget>
             </div>
           </div>
+
+          {/* ── MACRO MARKET OVERVIEW ──────────────────────────────────────── */}
+          <MacroMarketOverview />
+
         </div>
 
         {/* ── BOTTOM BANNER ──────────────────────────────────────────────── */}

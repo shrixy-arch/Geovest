@@ -60,6 +60,37 @@ input[type='date'] {
   color-scheme: dark;
 }
 
+/* ── World-map background ──────────────────────────────────────────────────── */
+
+@keyframes mapDrift {
+  0%   { transform: translate(0%,    0%);   }
+  100% { transform: translate(4%, 1.5%);    }
+}
+
+.world-map-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.world-map-drift {
+  position: absolute;
+  /* oversized so drift never reveals a blank edge */
+  top: -6%;
+  left: -6%;
+  width: 112%;
+  height: 112%;
+  animation: mapDrift 120s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-map-drift { animation: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+
 @layer utilities {
   .gold-gradient {
     background: linear-gradient(135deg, #EAC84E, #D4AF37, #A8890A);
