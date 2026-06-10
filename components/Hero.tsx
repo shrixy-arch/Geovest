@@ -54,13 +54,13 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
           <a
             href="#waitlist"
-            className="bg-gold text-dark-bg font-bold text-sm px-8 py-4 rounded-lg hover:bg-gold-light transition-all duration-200 hover:shadow-[0_0_32px_#D4AF3750] active:scale-95"
+            className="btn-gold px-8 py-4"
           >
             Join Waitlist Free
           </a>
           <a
             href="#how-it-works"
-            className="border border-white/20 text-white font-semibold text-sm px-8 py-4 rounded-lg hover:border-gold/50 hover:bg-white/5 transition-all duration-200 active:scale-95"
+            className="btn-outline px-8 py-4"
           >
             See How It Works
           </a>

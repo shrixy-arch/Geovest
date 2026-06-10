@@ -51,7 +51,7 @@ export default function Problem() {
           {problems.map((p, i) => (
             <div
               key={i}
-              className="bg-dark-card border border-dark-border rounded-xl p-6 card-hover hover:shadow-[0_8px_32px_#00000060]"
+              className="card card-hover p-6"
             >
               <div className="text-3xl mb-4">{p.icon}</div>
               <h3 className="text-white font-semibold text-base mb-2">{p.title}</h3>

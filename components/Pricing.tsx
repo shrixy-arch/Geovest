@@ -101,8 +101,8 @@ export default function Pricing() {
               key={plan.name}
               className={`relative rounded-2xl p-6 flex flex-col ${
                 plan.highlight
-                  ? 'bg-dark-elevated border-2 border-gold gold-border-glow'
-                  : 'bg-dark-card border border-dark-border'
+                  ? 'bg-dark-elevated border border-gold/60 gold-border-glow'
+                  : 'card card-hover'
               }`}
             >
               {plan.popular && (
@@ -148,10 +148,10 @@ export default function Pricing() {
                     document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' })
                   }
                 }}
-                className={`w-full py-3 rounded-xl text-sm font-bold transition-all duration-200 active:scale-95 ${
+                className={`w-full py-3 ${
                   plan.ctaStyle === 'gold'
-                    ? 'bg-gold text-dark-bg hover:bg-gold-light hover:shadow-[0_0_24px_#D4AF3740]'
-                    : 'border border-dark-border text-white hover:border-gold/40 hover:bg-white/5'
+                    ? 'btn-gold'
+                    : 'btn-outline'
                 }`}
               >
                 {plan.cta}

@@ -103,7 +103,7 @@ export default function MacroMarketOverview() {
         {MARKET_DATA.map((group) => (
           <div
             key={group.region}
-            className="bg-dark-card border border-dark-border rounded-xl p-4"
+            className="card card-hover p-4"
           >
             <h3 className="text-[10px] font-bold tracking-widest uppercase text-gold mb-3">
               {group.region}

@@ -137,29 +137,75 @@ function scoreStyle(score: number) {
   if (score > 70)
     return {
       text: 'text-red-400',
+      glow: 'text-glow-red',
       border: 'border-red-500/40',
       bg: 'bg-red-500/10',
-      bar: 'bg-red-500',
+      bar: 'bg-gradient-to-r from-red-600 to-red-400',
       leftBorder: 'border-l-red-500',
       label: score >= 80 ? 'CRITICAL' : 'HIGH IMPACT',
     }
   if (score >= 40)
     return {
       text: 'text-gold',
+      glow: 'text-glow-gold',
       border: 'border-gold/40',
       bg: 'bg-gold/10',
-      bar: 'bg-gold',
+      bar: 'bg-gradient-to-r from-gold-dark via-gold to-gold-light',
       leftBorder: 'border-l-gold',
       label: 'MODERATE',
     }
   return {
     text: 'text-emerald-400',
+    glow: 'text-glow-emerald',
     border: 'border-emerald-500/40',
     bg: 'bg-emerald-500/10',
-    bar: 'bg-emerald-500',
+    bar: 'bg-gradient-to-r from-emerald-600 to-emerald-400',
     leftBorder: 'border-l-emerald-500',
     label: 'LOW',
   }
+}
+
+// ─── Score Gauge (presentational) ─────────────────────────────────────────────
+// A radial ring filled to the score, colored by severity via currentColor.
+// The ring IS the "/100" — no caption needed.
+
+function ScoreGauge({
+  score,
+  label,
+  colorClass,
+  glowClass,
+}: {
+  score: number
+  label: string
+  colorClass: string
+  glowClass: string
+}) {
+  const R = 30
+  const C = 2 * Math.PI * R
+  return (
+    <div className={`flex-shrink-0 flex flex-col items-center gap-1.5 ${colorClass}`}>
+      <div className="relative w-[72px] h-[72px]">
+        <svg viewBox="0 0 72 72" className="w-full h-full -rotate-90">
+          <circle cx="36" cy="36" r={R} fill="none" stroke="rgb(var(--elevated-rgb))" strokeWidth="5" />
+          <circle
+            cx="36"
+            cy="36"
+            r={R}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeDasharray={`${(score / 100) * C} ${C}`}
+            className="drop-shadow-[0_0_6px_currentColor]"
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className={`font-serif text-2xl font-bold leading-none ${glowClass}`}>{score}</span>
+        </div>
+      </div>
+      <span className="font-mono text-[8px] font-bold tracking-[0.18em] uppercase">{label}</span>
+    </div>
+  )
 }
 
 // ─── Dashboard Navbar ─────────────────────────────────────────────────────────
@@ -183,19 +229,19 @@ function DashboardNavbar() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link href="/dashboard" className="text-sm font-medium text-white border-b border-gold pb-0.5">
+            <Link href="/dashboard" className="nav-link nav-link-active">
               GeoFeed
             </Link>
-            <Link href="/scanner" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="/scanner" className="nav-link">
               Scanner
             </Link>
-            <Link href="/markets" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="/markets" className="nav-link">
               Markets
             </Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="#" className="nav-link">
               Watchlist
             </Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="#" className="nav-link">
               Alerts
             </Link>
           </nav>
@@ -204,7 +250,7 @@ function DashboardNavbar() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="/admin"
-              className="flex items-center gap-1.5 border border-gold/50 text-gold text-sm font-bold px-4 py-1.5 rounded-lg hover:bg-gold/10 transition-colors"
+              className="btn-ghost-gold px-4 py-1.5"
             >
               <span className="text-base leading-none">+</span>
               <span>New Brief</span>
@@ -245,7 +291,7 @@ function DashboardNavbar() {
           <Link
             href="/admin"
             onClick={() => setOpen(false)}
-            className="text-sm font-bold text-gold border border-gold/40 px-4 py-2.5 rounded-lg text-center hover:bg-gold/10 transition-colors"
+            className="btn-ghost-gold w-full px-4 py-2.5"
           >
             + New Brief
           </Link>
@@ -272,30 +318,20 @@ function BriefCard({
 
   return (
     <article
-      className={`bg-dark-card border border-dark-border border-l-[3px] ${s.leftBorder} rounded-xl overflow-hidden transition-all duration-200 hover:border-dark-border/0 hover:shadow-[0_0_0_1px_#333]`}
+      className={`card border-l-[3px] ${s.leftBorder} overflow-hidden hover:shadow-glow-gold`}
     >
       <div className="p-5">
         {/* Row 1: type + time + score */}
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="text-[10px] font-bold tracking-widest uppercase text-gray-500 bg-dark-elevated border border-dark-border rounded px-2 py-0.5 whitespace-nowrap">
+            <span className="font-mono text-[10px] font-bold tracking-widest uppercase text-gray-500 bg-dark-elevated border border-dark-border rounded px-2 py-0.5 whitespace-nowrap">
               {brief.type}
             </span>
-            <span className="text-gray-600 text-xs whitespace-nowrap">{brief.timeAgo}</span>
+            <span className="font-mono text-gray-600 text-[10px] tracking-wide whitespace-nowrap">{brief.timeAgo}</span>
           </div>
 
-          {/* GeoScore badge */}
-          <div
-            className={`flex-shrink-0 text-center ${s.bg} border ${s.border} rounded-lg px-3 py-2 min-w-[68px]`}
-          >
-            <div className={`font-serif text-[22px] font-bold leading-none ${s.text}`}>
-              {brief.score}
-            </div>
-            <div className="text-gray-600 text-[9px] mt-0.5">/100</div>
-            <div className={`text-[9px] font-bold tracking-wider mt-0.5 uppercase ${s.text}`}>
-              {s.label}
-            </div>
-          </div>
+          {/* GeoScore gauge */}
+          <ScoreGauge score={brief.score} label={s.label} colorClass={s.text} glowClass={s.glow} />
         </div>
 
         {/* Event title */}
@@ -329,7 +365,7 @@ function BriefCard({
           {brief.stocks.map((st) => (
             <div
               key={st.symbol}
-              className={`flex items-center gap-1 rounded px-2 py-1 text-[11px] font-bold border ${
+              className={`flex items-center gap-1 rounded px-2 py-1 font-mono text-[10px] font-bold border ${
                 st.dir === 'up'
                   ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
                   : 'bg-red-500/10 border-red-500/20 text-red-400'
@@ -341,14 +377,11 @@ function BriefCard({
         </div>
 
         {/* Analyst note */}
-        <div className="bg-dark-elevated border border-dark-border rounded-lg px-3.5 py-3 mb-4">
-          <div className="flex items-center gap-1.5 mb-1.5">
-            <span className="text-gold text-[11px]">✍</span>
-            <span className="text-gold text-[10px] font-bold tracking-widest uppercase">
-              Analyst Note
-            </span>
-          </div>
-          <p className="text-gray-300 text-[12px] leading-relaxed">&ldquo;{brief.analystNote}&rdquo;</p>
+        <div className="border-l-2 border-gold/50 bg-gradient-to-r from-gold/[0.06] to-transparent rounded-r-lg pl-4 pr-3 py-3 mb-4">
+          <p className="font-mono text-gold text-[9px] font-bold tracking-[0.2em] uppercase mb-1.5">
+            Analyst Note
+          </p>
+          <p className="font-serif italic text-gray-200 text-[13px] leading-relaxed">&ldquo;{brief.analystNote}&rdquo;</p>
         </div>
 
         {/* Footer: confidence + expand toggle + delete */}
@@ -361,7 +394,7 @@ function BriefCard({
                 style={{ width: `${brief.confidence}%` }}
               />
             </div>
-            <span className="text-gold text-[11px] font-bold">{brief.confidence}%</span>
+            <span className="font-mono text-gold text-[11px] font-bold tabular-nums">{brief.confidence}%</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -399,7 +432,7 @@ function BriefCard({
           <div className="flex flex-wrap items-center gap-2">
             {brief.impactChain.map((step, i) => (
               <div key={i} className="flex items-center gap-2">
-                <span className="bg-dark-bg border border-dark-border text-gray-300 text-[11px] px-2.5 py-1.5 rounded-lg whitespace-nowrap">
+                <span className="bg-dark-bg border border-dark-border font-mono text-gray-300 text-[10px] px-2.5 py-1.5 rounded-lg whitespace-nowrap">
                   {step}
                 </span>
                 {i < brief.impactChain.length - 1 && (
@@ -426,10 +459,13 @@ function Widget({
   children: React.ReactNode
 }) {
   return (
-    <div className="bg-dark-card border border-dark-border rounded-xl p-4">
+    <div className="card card-hover p-4">
       <div className="mb-3">
-        <h3 className="text-[10px] font-bold tracking-widest uppercase text-gold">{title}</h3>
-        {subtitle && <p className="text-gray-600 text-[11px] mt-0.5">{subtitle}</p>}
+        <div className="flex items-center gap-3">
+          <h3 className="text-[10px] font-bold tracking-widest uppercase text-gold whitespace-nowrap">{title}</h3>
+          <span className="h-px flex-1 bg-gradient-to-r from-dark-border to-transparent" />
+        </div>
+        {subtitle && <p className="text-gray-600 text-[11px] mt-1">{subtitle}</p>}
       </div>
       {children}
     </div>
@@ -478,26 +514,25 @@ export default function DashboardPage() {
       <DashboardNavbar />
 
       <main className="pt-16 pb-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
 
             {/* ── LEFT: GeoFeed ─────────────────────────────────────────── */}
             <div>
               {/* Feed header */}
-              <div className="flex items-start justify-between mb-5">
+              <div className="flex items-start justify-between mb-6">
                 <div>
-                  <h1 className="font-serif text-[22px] font-bold leading-tight">
-                    GeoFeed™{' '}
-                    <span className="text-gold font-normal">—</span>{' '}
-                    Live Intelligence
+                  <p className="eyebrow mb-1.5">Intelligence Feed</p>
+                  <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight">
+                    GeoFeed™ <span className="text-gold-dark font-normal">/</span> Live Intelligence
                   </h1>
-                  <p className="text-gray-500 text-xs mt-1">
-                    {displayBriefs.length} active brief{displayBriefs.length !== 1 ? 's' : ''} · Updated 2 min ago
+                  <p className="font-mono text-gray-500 text-[10px] tracking-[0.18em] uppercase mt-2">
+                    {displayBriefs.length} active brief{displayBriefs.length !== 1 ? 's' : ''} · updated 2 min ago
                   </p>
                 </div>
-                <div className="flex items-center gap-2 flex-shrink-0 mt-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-emerald-400 text-[11px] font-bold tracking-widest uppercase">
+                <div className="flex items-center gap-2 flex-shrink-0 mt-1.5 border border-emerald-500/30 bg-emerald-500/10 rounded-full px-3 py-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-mono text-emerald-400 text-[10px] font-bold tracking-widest uppercase">
                     Live
                   </span>
                 </div>
@@ -519,13 +554,13 @@ export default function DashboardPage() {
               </div>
 
               {/* Mobile upgrade banner */}
-              <div className="mt-6 lg:hidden bg-dark-card border border-gold/25 rounded-xl p-4 flex items-center justify-between gap-4">
+              <div className="mt-6 lg:hidden card border-gold/25 p-4 flex items-center justify-between gap-4">
                 <p className="text-gray-300 text-sm">
                   <span className="text-gold font-bold">Free plan</span> — 1 brief/week.
                 </p>
                 <Link
                   href="#"
-                  className="flex-shrink-0 bg-gold text-dark-bg text-sm font-bold px-4 py-2 rounded-lg hover:bg-gold-light transition-colors"
+                  className="flex-shrink-0 btn-gold px-4 py-2"
                 >
                   Upgrade
                 </Link>
@@ -557,7 +592,7 @@ export default function DashboardPage() {
                             )}
                             <span className="text-gray-300 text-[11px] truncate">{brief.type}</span>
                           </div>
-                          <span className={`text-xs font-bold flex-shrink-0 ml-2 ${s.text}`}>
+                          <span className={`font-mono text-xs font-bold tabular-nums flex-shrink-0 ml-2 ${s.text}`}>
                             {brief.score}
                           </span>
                         </div>
@@ -567,7 +602,7 @@ export default function DashboardPage() {
                             style={{ width: `${brief.score}%` }}
                           />
                         </div>
-                        <p className="text-gray-700 text-[10px] mt-1 truncate">{brief.event}</p>
+                        <p className="text-gray-600 text-[10px] mt-1 truncate">{brief.event}</p>
                       </div>
                     )
                   })}
@@ -673,7 +708,7 @@ export default function DashboardPage() {
               </div>
               <Link
                 href="#"
-                className="flex-shrink-0 bg-gold text-dark-bg text-sm font-bold px-5 py-2.5 rounded-lg hover:bg-gold-light transition-colors hover:shadow-[0_0_24px_#D4AF3740]"
+                className="flex-shrink-0 btn-gold px-5 py-2.5"
               >
                 Upgrade to Pro →
               </Link>

@@ -79,9 +79,9 @@ function formatINR(val: number): string {
 }
 
 function riskStyle(score: number) {
-  if (score < 40) return { text: 'text-emerald-400', border: 'border-emerald-500/30', bg: 'bg-emerald-500/10', label: 'LOW RISK' }
-  if (score < 70) return { text: 'text-gold',         border: 'border-gold/30',         bg: 'bg-gold/10',         label: 'MODERATE RISK' }
-  return              { text: 'text-red-400',          border: 'border-red-500/30',      bg: 'bg-red-500/10',      label: 'HIGH RISK' }
+  if (score < 40) return { text: 'text-emerald-400', glow: 'text-glow-emerald', border: 'border-emerald-500/30', bg: 'bg-emerald-500/10', label: 'LOW RISK' }
+  if (score < 70) return { text: 'text-gold', glow: 'text-glow-gold', border: 'border-gold/30', bg: 'bg-gold/10', label: 'MODERATE RISK' }
+  return              { text: 'text-red-400', glow: 'text-glow-red', border: 'border-red-500/30', bg: 'bg-red-500/10', label: 'HIGH RISK' }
 }
 
 // ─── Calculation ──────────────────────────────────────────────────────────────
@@ -136,13 +136,14 @@ function ScannerNav() {
             <span className="font-serif text-xl font-bold text-white group-hover:text-gold transition-colors">GeoVest</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6">
-            <Link href="/dashboard" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">GeoFeed</Link>
-            <Link href="/scanner" className="text-sm font-medium text-white border-b border-gold pb-0.5">Scanner</Link>
-            <Link href="/markets" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">Markets</Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">Watchlist</Link>
+            <Link href="/dashboard" className="nav-link">GeoFeed</Link>
+            <Link href="/scanner" className="nav-link nav-link-active">Scanner</Link>
+            <Link href="/markets" className="nav-link">Markets</Link>
+            <Link href="#" className="nav-link">Watchlist</Link>
+            <Link href="#" className="nav-link">Alerts</Link>
           </nav>
           <div className="hidden md:flex items-center gap-3">
-            <Link href="/admin" className="flex items-center gap-1.5 border border-gold/50 text-gold text-sm font-bold px-4 py-1.5 rounded-lg hover:bg-gold/10 transition-colors">
+            <Link href="/admin" className="btn-ghost-gold px-4 py-1.5">
               <span className="text-base leading-none">+</span>
               <span>New Brief</span>
             </Link>
@@ -159,7 +160,7 @@ function ScannerNav() {
         <div className="md:hidden bg-dark-card border-t border-dark-border px-4 py-5 flex flex-col gap-4">
           <Link href="/dashboard" onClick={() => setOpen(false)} className="text-sm font-medium text-gray-300 hover:text-gold transition-colors">GeoFeed</Link>
           <Link href="/scanner" onClick={() => setOpen(false)} className="text-sm font-bold text-gold">Scanner</Link>
-          <Link href="/admin" onClick={() => setOpen(false)} className="text-sm font-bold text-gold border border-gold/40 px-4 py-2.5 rounded-lg text-center hover:bg-gold/10 transition-colors">
+          <Link href="/admin" onClick={() => setOpen(false)} className="btn-ghost-gold w-full px-4 py-2.5">
             + New Brief
           </Link>
         </div>
@@ -210,15 +211,31 @@ function ResultsSection({ results, holdings }: { results: ScanResults; holdings:
     <div className="space-y-5">
 
       {/* Risk Score Card */}
-      <div className={`bg-dark-card border ${rs.border} rounded-2xl p-8 text-center relative overflow-hidden`}>
+      <div className="card card-premium p-8 text-center relative overflow-hidden">
         <div className={`absolute inset-0 ${rs.bg} opacity-30 pointer-events-none`} />
-        <p className="text-gray-500 text-xs font-bold tracking-widest uppercase mb-5 relative">
+        <p className="font-mono text-gray-500 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 relative">
           Portfolio Geopolitical Risk Score
         </p>
-        <div className={`font-serif text-8xl font-bold ${rs.text} mb-2 relative leading-none`}>
-          {results.riskScore}
+        <div className={`relative mx-auto mb-5 w-[150px] h-[150px] ${rs.text}`}>
+          <svg viewBox="0 0 150 150" className="w-full h-full -rotate-90">
+            <circle cx="75" cy="75" r="64" fill="none" stroke="rgb(var(--elevated-rgb))" strokeWidth="9" />
+            <circle
+              cx="75"
+              cy="75"
+              r="64"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="9"
+              strokeLinecap="round"
+              strokeDasharray={`${(results.riskScore / 100) * 402.1} 402.1`}
+              className="drop-shadow-[0_0_10px_currentColor]"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className={`font-serif text-6xl font-bold leading-none ${rs.glow}`}>{results.riskScore}</span>
+            <span className="font-mono text-gray-600 text-[10px] tracking-widest mt-1">/ 100</span>
+          </div>
         </div>
-        <div className="text-gray-600 text-sm mb-4 relative">out of 100</div>
         <div className={`inline-block text-xs font-bold tracking-widest uppercase px-5 py-2 rounded-full ${rs.bg} ${rs.text} border ${rs.border} relative`}>
           {rs.label}
         </div>
@@ -228,7 +245,7 @@ function ResultsSection({ results, holdings }: { results: ScanResults; holdings:
       </div>
 
       {/* Top Exposures */}
-      <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
+      <div className="card card-hover p-6">
         <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-6">Top Exposures</h2>
         <div className="space-y-6">
           {results.dims.map((dim) => {
@@ -262,7 +279,7 @@ function ResultsSection({ results, holdings }: { results: ScanResults; holdings:
           })}
 
           {results.dims.every(d => Math.abs(d.weightedScore) < 0.1) && (
-            <p className="text-gray-700 text-sm text-center py-4">No significant net exposures detected.</p>
+            <p className="text-gray-500 text-sm text-center py-4">No significant net exposures detected.</p>
           )}
         </div>
       </div>
@@ -277,7 +294,7 @@ function ResultsSection({ results, holdings }: { results: ScanResults; holdings:
 function RightPanelPostScan({ results }: { results: ScanResults }) {
   return (
     <>
-      <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
+      <div className="card card-hover p-6">
         <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-1">
           Active Events Affecting Your Portfolio
         </h2>
@@ -285,7 +302,7 @@ function RightPanelPostScan({ results }: { results: ScanResults }) {
 
         {results.briefImpacts.length === 0 ? (
           <div className="text-center py-8 border border-dashed border-dark-border rounded-xl">
-            <p className="text-gray-700 text-sm">No active events currently impact your portfolio</p>
+            <p className="text-gray-500 text-sm">No active events currently impact your portfolio</p>
             <Link href="/admin" className="text-gold text-xs mt-2 inline-block hover:underline">
               + Publish a brief →
             </Link>
@@ -330,7 +347,7 @@ function RightPanelPostScan({ results }: { results: ScanResults }) {
       </div>
 
       {/* Dimension score legend */}
-      <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
+      <div className="card card-hover p-6">
         <p className="text-xs font-bold tracking-widest uppercase text-gray-600 mb-4">Weighted Scores</p>
         <div className="space-y-3">
           {results.dims.map((dim) => {
@@ -367,7 +384,7 @@ function RightPanelPostScan({ results }: { results: ScanResults }) {
 function RightPanelPreScan() {
   return (
     <>
-      <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
+      <div className="card card-hover p-6">
         <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-5">How It Works</h2>
         <div className="space-y-5">
           {[
@@ -386,7 +403,7 @@ function RightPanelPreScan() {
         </div>
       </div>
 
-      <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
+      <div className="card card-hover p-6">
         <p className="text-xs font-bold tracking-widest uppercase text-gray-600 mb-4">6 Risk Dimensions</p>
         <div className="space-y-2.5">
           {DIMS.map((key) => (
@@ -465,7 +482,7 @@ export default function ScannerPage() {
             <div className="space-y-6 min-w-0">
 
               {/* ── Input Card ── */}
-              <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
+              <div className="card card-hover p-6">
                 <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-5">
                   01 — Add Your Holdings
                 </h2>
@@ -475,7 +492,7 @@ export default function ScannerPage() {
                   <select
                     value={selectedStock}
                     onChange={(e) => setSelectedStock(e.target.value)}
-                    className="flex-[2] bg-dark-elevated border border-dark-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold/50 transition-colors min-w-0"
+                    className="input flex-[2] rounded-xl px-4 py-3 text-sm min-w-0"
                   >
                     <option value="">Select stock…</option>
                     {(STOCKS as StockEntry[]).map((s) => (
@@ -494,14 +511,14 @@ export default function ScannerPage() {
                       onKeyDown={(e) => e.key === 'Enter' && addHolding()}
                       placeholder="Amount"
                       min="1"
-                      className="w-full bg-dark-elevated border border-dark-border rounded-xl pl-8 pr-4 py-3 text-sm text-white placeholder-gray-700 focus:outline-none focus:border-gold/50 transition-colors"
+                      className="input rounded-xl pl-8 pr-4 py-3 text-sm"
                     />
                   </div>
 
                   <button
                     onClick={addHolding}
                     disabled={!selectedStock || !amountStr}
-                    className="px-6 py-3 bg-gold text-dark-bg font-bold text-sm rounded-xl hover:bg-gold-light transition-all disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap flex-shrink-0"
+                    className="btn-gold px-6 py-3 whitespace-nowrap flex-shrink-0"
                   >
                     + Add
                   </button>
@@ -542,15 +559,15 @@ export default function ScannerPage() {
                   </div>
                 ) : (
                   <div className="text-center py-10 border border-dashed border-dark-border rounded-xl">
-                    <p className="text-gray-700 text-sm">Add at least one stock to scan</p>
-                    <p className="text-gray-800 text-xs mt-1">20 Indian stocks covered</p>
+                    <p className="text-gray-500 text-sm">Add at least one stock to scan</p>
+                    <p className="text-gray-600 text-xs mt-1">20 Indian stocks covered</p>
                   </div>
                 )}
 
                 {holdings.length > 0 && (
                   <button
                     onClick={runScan}
-                    className="w-full mt-5 py-4 bg-gold text-dark-bg font-bold text-sm rounded-xl hover:bg-gold-light transition-all hover:shadow-[0_0_32px_#D4AF3760] active:scale-[0.99]"
+                    className="btn-gold w-full mt-5 py-4"
                   >
                     Scan My Portfolio →
                   </button>

@@ -58,12 +58,12 @@ export default function Waitlist() {
                 placeholder="your@email.com"
                 required
                 disabled={status === 'loading'}
-                className="flex-1 bg-dark-elevated border border-dark-border rounded-xl px-5 py-4 text-white placeholder-gray-600 text-sm outline-none focus:border-gold/50 transition-colors disabled:opacity-50"
+                className="input flex-1 rounded-xl px-5 py-4 text-sm disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="bg-gold text-dark-bg font-bold text-sm px-8 py-4 rounded-xl hover:bg-gold-light transition-all hover:shadow-[0_0_32px_#D4AF3750] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
+                className="btn-gold px-8 py-4 whitespace-nowrap"
               >
                 {status === 'loading' ? 'Joining...' : 'Join Waitlist →'}
               </button>

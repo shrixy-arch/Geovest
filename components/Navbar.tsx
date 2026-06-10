@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-dark-bg/95 backdrop-blur-md border-b border-dark-border shadow-xl' : 'bg-transparent'
+        scrolled ? 'bg-dark-bg/95 backdrop-blur-md border-b border-dark-border' : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,7 +44,7 @@ export default function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
+                className="nav-link"
               >
                 {l.label}
               </Link>
@@ -55,7 +55,7 @@ export default function Navbar() {
           <div className="hidden md:block">
             <Link
               href="#waitlist"
-              className="bg-gold text-dark-bg text-sm font-bold px-5 py-2.5 rounded-lg hover:bg-gold-light transition-colors"
+              className="btn-gold px-5 py-2.5"
             >
               Join Waitlist
             </Link>
@@ -90,7 +90,7 @@ export default function Navbar() {
           <Link
             href="#waitlist"
             onClick={() => setOpen(false)}
-            className="bg-gold text-dark-bg text-sm font-bold px-5 py-2.5 rounded-lg text-center hover:bg-gold-light transition-colors"
+            className="btn-gold w-full px-5 py-2.5"
           >
             Join Waitlist
           </Link>

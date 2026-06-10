@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter, Playfair_Display, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import WorldMapBackground from '@/components/WorldMapBackground'
 
@@ -15,6 +15,12 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'GeoVest — Geopolitics to Growth',
   description:
@@ -24,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${mono.variable}`}>
       <body>
         <WorldMapBackground />
         {/* relative + z-10 ensures all page content renders above the fixed z-0 map layer */}

@@ -16,7 +16,9 @@ export default function WorldMapBackground() {
          * preserveAspectRatio="xMidYMid slice" fills the container like CSS cover:
          * the map stretches to fill whichever dimension is larger, cropping the excess.
          * Because the drift wrapper is 112% of the viewport, the slight crop is invisible.
-         * opacity 0.12 keeps dots visible but never competing with text.
+         * Dots inherit the brand gold via currentColor (set on the svg style below),
+         * so the map always follows the design tokens. opacity 0.1 keeps them
+         * atmospheric — present, never competing with text.
          */}
         <svg
           viewBox={`0 0 ${width} ${height}`}
@@ -24,13 +26,15 @@ export default function WorldMapBackground() {
           height="100%"
           preserveAspectRatio="xMidYMid slice"
           xmlns="http://www.w3.org/2000/svg"
-          style={{ opacity: 0.12 }}
+          style={{ opacity: 0.1, color: 'rgb(var(--gold-rgb))' }}
         >
           {points.map((p, i) => (
-            <circle key={i} cx={p.x} cy={p.y} r={0.28} fill="#22d3ee" />
+            <circle key={i} cx={p.x} cy={p.y} r={0.28} fill="currentColor" />
           ))}
         </svg>
       </div>
+      {/* Readability scrim — dims dots behind the central content column (CSS in globals) */}
+      <div className="world-map-scrim" />
     </div>
   )
 }

@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
           <p className="text-gray-600 text-xs tracking-widest uppercase mt-2">Admin Access</p>
         </div>
 
-        <div className="bg-dark-card border border-dark-border rounded-2xl p-8">
+        <div className="card p-8">
           <h1 className="text-white font-semibold text-lg mb-1">Enter password</h1>
           <p className="text-gray-600 text-sm mb-6">This area is restricted to internal use only.</p>
 
@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
               required
               autoFocus
               disabled={loading}
-              className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-3 text-white placeholder-gray-700 text-sm focus:outline-none focus:border-gold/50 transition-colors disabled:opacity-50"
+              className="input rounded-xl px-4 py-3 text-sm disabled:opacity-50"
             />
 
             {error && (
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gold text-dark-bg font-bold text-sm py-3 rounded-xl hover:bg-gold-light transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="btn-gold w-full py-3"
             >
               {loading ? 'Verifying…' : 'Enter'}
             </button>

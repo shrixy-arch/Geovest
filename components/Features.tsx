@@ -4,40 +4,40 @@ const features = [
     icon: '🌐',
     title: 'Real-Time Geopolitical Feed',
     desc: 'Curated geopolitical events tagged by region, sector, and severity. Filtered for Indian market relevance — no noise.',
-    color: 'from-blue-500/10 to-transparent',
-    border: 'border-blue-500/20',
+    color: 'from-gold/[0.05] to-transparent',
+    border: 'border-dark-border',
   },
   {
     badge: 'GeoScore™',
     icon: '📊',
     title: 'Proprietary Market Stress Index',
     desc: 'A 0–100 score for every event — instantly know severity, expected volatility, and Indian market exposure.',
-    color: 'from-gold/10 to-transparent',
-    border: 'border-gold/20',
+    color: 'from-gold/[0.05] to-transparent',
+    border: 'border-dark-border',
   },
   {
     badge: 'Heatmap',
     icon: '🗺️',
     title: 'Market Impact Dashboard',
     desc: 'Visual Nifty sectoral heatmap tied to live events. See which sectors are bullish or bearish in real time.',
-    color: 'from-emerald-500/10 to-transparent',
-    border: 'border-emerald-500/20',
+    color: 'from-gold/[0.05] to-transparent',
+    border: 'border-dark-border',
   },
   {
     badge: 'Predictions',
     icon: '🎯',
     title: 'Impact Predictions',
     desc: "Analyst team directional calls with confidence scores on how events move Indian stocks — before the market prices it in.",
-    color: 'from-purple-500/10 to-transparent',
-    border: 'border-purple-500/20',
+    color: 'from-gold/[0.05] to-transparent',
+    border: 'border-dark-border',
   },
   {
     badge: 'Execution',
     icon: '⚡',
     title: 'Broker Integration',
     desc: 'One-click invest via Zerodha, Groww, and Angel One with pre-filled trade suggestions based on the event analysis.',
-    color: 'from-orange-500/10 to-transparent',
-    border: 'border-orange-500/20',
+    color: 'from-gold/[0.05] to-transparent',
+    border: 'border-dark-border',
   },
 ]
 
@@ -78,9 +78,9 @@ export default function Features() {
 function FeatureCard({ f }: { f: (typeof features)[0] }) {
   return (
     <div
-      className={`relative bg-gradient-to-br ${f.color} bg-dark-elevated border ${f.border} rounded-xl p-7 card-hover overflow-hidden`}
+      className={`relative bg-gradient-to-br ${f.color} bg-dark-elevated border ${f.border} rounded-2xl p-7 card-hover overflow-hidden`}
     >
-      <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-white/2 blur-2xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-gold/5 blur-2xl pointer-events-none" />
       <div className="text-3xl mb-4">{f.icon}</div>
       <div className="inline-block bg-dark-bg/60 border border-white/10 text-xs font-bold text-gray-400 px-2.5 py-1 rounded-full mb-3 tracking-wide uppercase">
         {f.badge}

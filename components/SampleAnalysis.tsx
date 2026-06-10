@@ -15,7 +15,7 @@ export default function SampleAnalysis() {
         </div>
 
         {/* Card */}
-        <div className="max-w-3xl mx-auto bg-dark-elevated border-2 border-gold/40 rounded-2xl overflow-hidden gold-border-glow">
+        <div className="max-w-3xl mx-auto card-premium rounded-2xl overflow-hidden gold-border-glow">
           {/* Card header */}
           <div className="bg-gradient-to-r from-gold/10 to-transparent border-b border-gold/20 px-6 py-5 flex items-start justify-between gap-4">
             <div>

@@ -55,7 +55,7 @@ export default function HowItWorks() {
                   </span>
                 </div>
 
-                <div className="bg-dark-card border border-dark-border rounded-xl p-6 w-full card-hover">
+                <div className="card p-6 w-full card-hover">
                   <div className="text-gray-600 text-xs font-bold font-serif mb-2">{s.num}</div>
                   <h3 className="text-white font-semibold text-lg mb-3">{s.title}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed mb-4">{s.desc}</p>

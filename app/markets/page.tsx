@@ -25,20 +25,20 @@ function MarketsNav() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link href="/dashboard" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="/dashboard" className="nav-link">
               GeoFeed
             </Link>
-            <Link href="/scanner" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="/scanner" className="nav-link">
               Scanner
             </Link>
             {/* Markets is the active page */}
-            <Link href="/markets" className="text-sm font-medium text-white border-b border-gold pb-0.5">
+            <Link href="/markets" className="nav-link nav-link-active">
               Markets
             </Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="#" className="nav-link">
               Watchlist
             </Link>
-            <Link href="#" className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <Link href="#" className="nav-link">
               Alerts
             </Link>
           </nav>
@@ -47,7 +47,7 @@ function MarketsNav() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="/admin"
-              className="flex items-center gap-1.5 border border-gold/50 text-gold text-sm font-bold px-4 py-1.5 rounded-lg hover:bg-gold/10 transition-colors"
+              className="btn-ghost-gold px-4 py-1.5"
             >
               <span className="text-base leading-none">+</span>
               <span>New Brief</span>
@@ -85,7 +85,7 @@ function MarketsNav() {
           <Link
             href="/admin"
             onClick={() => setOpen(false)}
-            className="text-sm font-bold text-gold border border-gold/40 px-4 py-2.5 rounded-lg text-center hover:bg-gold/10 transition-colors"
+            className="btn-ghost-gold w-full px-4 py-2.5"
           >
             + New Brief
           </Link>

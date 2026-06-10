@@ -305,10 +305,10 @@ export default function AdminPage() {
 
         <div className="grid gap-8" style={{ gridTemplateColumns: '1fr 420px' }}>
           {/* ── LEFT COLUMN ── */}
-          <div className="space-y-5 min-w-0">
+          <div className="space-y-6 min-w-0">
 
             {/* SECTION 1: Event Details */}
-            <div className="bg-dark-card border border-dark-border rounded-xl p-5">
+            <div className="card p-5">
               <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-4">01 — Event Details</h2>
               <div className="space-y-3">
                 <div>
@@ -318,7 +318,7 @@ export default function AdminPage() {
                     value={eventTitle}
                     onChange={e => setEventTitle(e.target.value)}
                     placeholder="Iran threatens Hormuz closure — May 2025"
-                    className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-700 focus:outline-none focus:border-gold/50 transition-colors"
+                    className="input rounded-lg px-3 py-2.5 text-sm"
                   />
                 </div>
 
@@ -328,7 +328,7 @@ export default function AdminPage() {
                     <select
                       value={eventType}
                       onChange={e => setEventType(e.target.value)}
-                      className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold/50 transition-colors"
+                      className="input rounded-lg px-3 py-2.5 text-sm"
                     >
                       <option value="">Select type…</option>
                       {EVENT_TYPES.map(t => (
@@ -342,7 +342,7 @@ export default function AdminPage() {
                       type="date"
                       value={eventDate}
                       onChange={e => setEventDate(e.target.value)}
-                      className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold/50 transition-colors"
+                      className="input rounded-lg px-3 py-2.5 text-sm"
                     />
                   </div>
                 </div>
@@ -379,14 +379,14 @@ export default function AdminPage() {
                     onChange={e => setSummary(e.target.value)}
                     rows={2}
                     placeholder="Iran's threat to close the Hormuz Strait sends Brent crude above $95, threatening India's import bill…"
-                    className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-700 focus:outline-none focus:border-gold/50 transition-colors resize-none"
+                    className="input rounded-lg px-3 py-2.5 text-sm resize-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* SECTION 2: Sectors & Stocks */}
-            <div className="bg-dark-card border border-dark-border rounded-xl p-5">
+            <div className="card p-5">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xs font-bold tracking-widest uppercase text-gold">02 — Sectors & Stocks</h2>
                 {eventType && (
@@ -421,7 +421,7 @@ export default function AdminPage() {
                     onChange={e => setNewBearish(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && addBearish()}
                     placeholder="Add bearish sector…"
-                    className="flex-1 bg-dark-elevated border border-dark-border rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-700 focus:outline-none focus:border-red-500/30"
+                    className="input flex-1 rounded-lg px-3 py-1.5 text-xs"
                   />
                   <button onClick={addBearish} className="px-3 py-1.5 bg-red-500/10 border border-red-500/25 text-red-400 rounded-lg text-xs hover:bg-red-500/20 transition-colors">
                     Add
@@ -450,7 +450,7 @@ export default function AdminPage() {
                     onChange={e => setNewBullish(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && addBullish()}
                     placeholder="Add bullish sector…"
-                    className="flex-1 bg-dark-elevated border border-dark-border rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-700 focus:outline-none focus:border-emerald-500/30"
+                    className="input flex-1 rounded-lg px-3 py-1.5 text-xs"
                   />
                   <button onClick={addBullish} className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 rounded-lg text-xs hover:bg-emerald-500/20 transition-colors">
                     Add
@@ -486,7 +486,7 @@ export default function AdminPage() {
                     onChange={e => setNewStock(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && addStock()}
                     placeholder="Stock symbol…"
-                    className="flex-1 bg-dark-elevated border border-dark-border rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-700 focus:outline-none focus:border-gold/40"
+                    className="input flex-1 rounded-lg px-3 py-1.5 text-xs"
                   />
                   <button
                     onClick={() => setNewStockDir(d => d === 'up' ? 'down' : 'up')}
@@ -506,7 +506,7 @@ export default function AdminPage() {
             </div>
 
             {/* SECTION 3: GeoScore Builder */}
-            <div className="bg-dark-card border border-dark-border rounded-xl p-5">
+            <div className="card p-5">
               <div className="flex items-start justify-between mb-5">
                 <div>
                   <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-1">03 — GeoScore Builder</h2>
@@ -541,7 +541,7 @@ export default function AdminPage() {
                       onChange={e => set(Number(e.target.value))}
                       className="geo-slider w-full"
                       style={{
-                        background: `linear-gradient(to right, #D4AF37 ${value}%, #1a1a1a ${value}%)`,
+                        background: `linear-gradient(to right, rgb(var(--gold-rgb)) ${value}%, rgb(var(--elevated-rgb)) ${value}%)`,
                       }}
                     />
                   </div>
@@ -550,7 +550,7 @@ export default function AdminPage() {
             </div>
 
             {/* SECTION 4: Impact Chain */}
-            <div className="bg-dark-card border border-dark-border rounded-xl p-5">
+            <div className="card p-5">
               <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-4">04 — Impact Chain</h2>
 
               {/* Visual chain preview */}
@@ -581,7 +581,7 @@ export default function AdminPage() {
                       value={step}
                       onChange={e => updateChainStep(i, e.target.value)}
                       placeholder={`Step ${i + 1} — e.g. "Crude spikes $15"`}
-                      className="flex-1 bg-dark-elevated border border-dark-border rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-700 focus:outline-none focus:border-gold/40"
+                      className="input flex-1 rounded-lg px-3 py-1.5 text-xs"
                     />
                     <button
                       onClick={() => setImpactChain(p => p.filter((_, x) => x !== i))}
@@ -608,7 +608,7 @@ export default function AdminPage() {
             </div>
 
             {/* SECTION 5: Analyst Note */}
-            <div className="bg-dark-card border border-dark-border rounded-xl p-5">
+            <div className="card p-5">
               <h2 className="text-xs font-bold tracking-widest uppercase text-gold mb-4">05 — Analyst Note</h2>
               <div className="space-y-3">
                 <div>
@@ -618,7 +618,7 @@ export default function AdminPage() {
                     onChange={e => setAnalystNote(e.target.value)}
                     rows={4}
                     placeholder="Rising crude above $90 pressures OMC margins. Expect near-term weakness in HPCL and BPCL as subsidy burden increases. Defence PSUs may see renewed institutional interest as India accelerates procurement timelines."
-                    className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-700 focus:outline-none focus:border-gold/50 transition-colors resize-none"
+                    className="input rounded-lg px-3 py-2.5 text-sm resize-none"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -627,7 +627,7 @@ export default function AdminPage() {
                     <select
                       value={analystConfidence}
                       onChange={e => setAnalystConfidence(e.target.value as 'Low' | 'Medium' | 'High')}
-                      className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold/50 transition-colors"
+                      className="input rounded-lg px-3 py-2.5 text-sm"
                     >
                       <option value="Low">Low</option>
                       <option value="Medium">Medium</option>
@@ -641,7 +641,7 @@ export default function AdminPage() {
                       value={historicalAnalog}
                       onChange={e => setHistoricalAnalog(e.target.value)}
                       placeholder="Saudi Aramco attack 2019"
-                      className="w-full bg-dark-elevated border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-700 focus:outline-none focus:border-gold/50 transition-colors"
+                      className="input rounded-lg px-3 py-2.5 text-sm"
                     />
                   </div>
                 </div>
@@ -678,7 +678,7 @@ export default function AdminPage() {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="w-full py-4 bg-gold text-dark-bg font-bold text-sm rounded-xl hover:bg-gold-light transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                className="btn-gold w-full py-4"
               >
                 {saving ? 'Saving…' : 'Save Brief'}
               </button>
@@ -690,7 +690,7 @@ export default function AdminPage() {
             <p className="text-xs font-bold tracking-widest uppercase text-gray-600 mb-3">Live Preview</p>
 
             {/* SECTION 6: Brief card */}
-            <div className="bg-dark-elevated border-2 border-gold/40 rounded-2xl overflow-hidden gold-border-glow">
+            <div className="card-premium rounded-2xl overflow-hidden gold-border-glow">
               {/* Card header */}
               <div className="bg-gradient-to-r from-gold/10 to-transparent border-b border-gold/20 px-5 py-4 flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -826,7 +826,7 @@ export default function AdminPage() {
             </div>
 
             {/* JSON preview */}
-            <div className="mt-4 bg-dark-card border border-dark-border rounded-xl p-4">
+            <div className="mt-4 card p-4">
               <p className="text-xs font-bold tracking-widest uppercase text-gray-600 mb-2">GeoScore Breakdown</p>
               <div className="space-y-1">
                 {sliders.map(({ label, value, weight }) => (
@@ -852,7 +852,7 @@ export default function AdminPage() {
 
         {/* ── AI DRAFT REVIEW QUEUE ── */}
         {(draftsLoaded) && (
-          <div className="mt-8 bg-dark-card border border-dark-border rounded-xl p-5">
+          <div className="mt-8 card p-5">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-gold">AI Draft Review Queue</h2>
@@ -867,8 +867,8 @@ export default function AdminPage() {
 
             {pendingDrafts.length === 0 ? (
               <div className="py-8 border border-dashed border-dark-border rounded-xl text-center">
-                <p className="text-gray-700 text-sm">No pending drafts</p>
-                <p className="text-gray-800 text-xs mt-1">Use &ldquo;Analyze &amp; Draft Briefs&rdquo; below to generate AI drafts from headlines</p>
+                <p className="text-gray-500 text-sm">No pending drafts</p>
+                <p className="text-gray-600 text-xs mt-1">Use &ldquo;Analyze &amp; Draft Briefs&rdquo; below to generate AI drafts from headlines</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -990,7 +990,7 @@ export default function AdminPage() {
         )}
 
         {/* ── AI NEWS FEED ── */}
-        <div className="mt-8 bg-dark-card border border-dark-border rounded-xl p-5">
+        <div className="mt-8 card p-5">
           <div className="flex items-center justify-between mb-1">
             <div>
               <h2 className="text-xs font-bold tracking-widest uppercase text-gold">AI News Feed</h2>
@@ -1000,7 +1000,7 @@ export default function AdminPage() {
               <button
                 onClick={fetchNews}
                 disabled={newsFetching || analyzing}
-                className="flex items-center gap-2 px-4 py-2 bg-dark-elevated border border-dark-border text-gray-300 font-bold text-xs rounded-lg hover:border-gold/40 hover:text-gold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-outline gap-2 px-4 py-2 text-xs font-bold rounded-lg"
               >
                 {newsFetching ? (
                   <>
@@ -1014,7 +1014,7 @@ export default function AdminPage() {
               <button
                 onClick={analyzeAndDraft}
                 disabled={analyzing || newsFetching || newsArticles.length === 0}
-                className="flex items-center gap-2 px-4 py-2 bg-gold text-dark-bg font-bold text-xs rounded-lg hover:bg-gold-light transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-gold gap-2 px-4 py-2 text-xs rounded-lg"
               >
                 {analyzing ? (
                   <>
@@ -1042,8 +1042,8 @@ export default function AdminPage() {
 
           {!newsFetched && !newsFetching && !newsError && (
             <div className="mt-4 py-8 border border-dashed border-dark-border rounded-xl text-center">
-              <p className="text-gray-700 text-sm">Click &ldquo;Fetch Latest News&rdquo; to pull live headlines</p>
-              <p className="text-gray-800 text-xs mt-1">Filtered for: crude · war · sanctions · Fed · tariff · China — category: business, politics</p>
+              <p className="text-gray-500 text-sm">Click &ldquo;Fetch Latest News&rdquo; to pull live headlines</p>
+              <p className="text-gray-600 text-xs mt-1">Filtered for: crude · war · sanctions · Fed · tariff · China — category: business, politics</p>
             </div>
           )}
 

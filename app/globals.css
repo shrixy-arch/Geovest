@@ -2,30 +2,167 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ════════════════════════════════════════════════════════════════════════════
+   GEOVEST DESIGN TOKENS
+   Single source of truth for the black + gold system.
+   RGB channels (not hex) so Tailwind opacity modifiers — gold/25, dark-bg/95 —
+   keep working everywhere. tailwind.config.ts maps these into utility classes.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Champagne gold trio — desaturated brass, never highlighter yellow */
+  --gold-rgb: 201 162 75;        /* #C9A24B  primary accent          */
+  --gold-light-rgb: 232 205 127; /* #E8CD7F  hover / emphasis        */
+  --gold-dark-rgb: 138 109 46;   /* #8A6D2E  muted / secondary       */
+
+  /* Layered warm-black surfaces — depth comes from steps + hairlines  */
+  --bg-rgb: 11 10 8;             /* #0B0A08  page base               */
+  --card-rgb: 19 17 16;          /* #131110  cards / panels          */
+  --elevated-rgb: 28 26 22;      /* #1C1A16  inputs / nested rows    */
+  --border-rgb: 43 39 33;        /* #2B2721  hairline borders        */
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════════════════════════════════════ */
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
   body {
     @apply bg-dark-bg text-white antialiased;
   }
+
   ::selection {
-    background: #D4AF3740;
-    color: #D4AF37;
+    background: rgb(var(--gold-rgb) / 0.25);
+    color: rgb(var(--gold-light-rgb));
   }
+
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0a0a0a;
+    background: rgb(var(--bg-rgb));
   }
   ::-webkit-scrollbar-thumb {
-    background: #D4AF3760;
+    background: rgb(var(--gold-rgb) / 0.35);
     border-radius: 3px;
+  }
+
+  /* Visible keyboard focus everywhere — gold ring instead of browser blue.
+     Mouse clicks don't trigger this (focus-visible), so it stays invisible
+     to pointer users and clear for keyboard users. */
+  :where(a, button, [role='button'], summary):focus-visible {
+    outline: 2px solid rgb(var(--gold-rgb) / 0.55);
+    outline-offset: 2px;
   }
 }
 
-/* Admin slider */
+/* ════════════════════════════════════════════════════════════════════════════
+   COMPONENT RECIPES — defined once, applied everywhere via className
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* The one card style. Surface + hairline + 16px radius.
+     Pair with .card-hover for the gold interaction glow. */
+  .card {
+    @apply bg-dark-card border border-dark-border rounded-2xl transition-[border-color,box-shadow] duration-200;
+  }
+
+  /* Primary action: filled gold, near-black text (gold text on dark
+     fails contrast as a primary — the fill is the accessible version). */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-1.5 bg-gold text-dark-bg font-bold text-sm rounded-xl transition-all duration-200 hover:bg-gold-light hover:shadow-glow-gold-md active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 disabled:hover:bg-gold disabled:hover:shadow-none;
+  }
+
+  /* Secondary action: quiet hairline that warms to gold on hover. */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 border border-dark-border text-gray-100 font-semibold text-sm rounded-xl transition-all duration-200 hover:border-gold/40 hover:text-gold-light hover:bg-gold/5 active:scale-[0.98];
+  }
+
+  /* Tertiary gold-tinted action (e.g. "+ New Brief"). */
+  .btn-ghost-gold {
+    @apply inline-flex items-center justify-center gap-1.5 border border-gold/40 text-gold font-bold text-sm rounded-lg transition-colors duration-200 hover:bg-gold/10 hover:border-gold/60;
+  }
+
+  /* The one input style. Padding + radius stay at the call site
+     (forms use compact fields, hero forms use large ones). */
+  .input {
+    @apply w-full bg-dark-elevated border border-dark-border text-white placeholder:text-gray-600 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/15;
+  }
+
+  /* Top-nav links: color shift + gold underline that scales in.
+     Active tab = bright gold text + full-strength underline. */
+  .nav-link {
+    @apply relative text-sm font-medium text-gray-400 transition-colors duration-200 hover:text-gray-100;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    box-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.6);
+    border-radius: 1px;
+    background: rgb(var(--gold-rgb));
+    opacity: 0;
+    transform: scaleX(0);
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+  }
+  .nav-link:hover::after {
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+  .nav-link-active {
+    @apply text-gold-light hover:text-gold-light;
+  }
+  .nav-link-active::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* Section eyebrow — the small uppercase gold label used across the app. */
+  .eyebrow {
+    @apply text-gold text-xs font-bold tracking-widest uppercase;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITIES
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  /* Card hover: border warms to gold + faint outer glow. Nothing moves —
+     lift/scale on data panels reads gimmicky; a hairline-to-gold shift is
+     quiet and unmistakably interactive. */
+  .card-hover {
+    @apply hover:border-gold/25 hover:shadow-glow-gold;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--gold-light-rgb)),
+      rgb(var(--gold-rgb)),
+      rgb(var(--gold-dark-rgb))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gold-border-glow {
+    box-shadow:
+      0 0 0 1px rgb(var(--gold-rgb) / 0.25),
+      0 8px 40px rgb(var(--gold-rgb) / 0.10);
+  }
+}
+
+/* ── Admin slider ──────────────────────────────────────────────────────────── */
+
 .geo-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -40,18 +177,18 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #D4AF37;
+  background: rgb(var(--gold-rgb));
   cursor: pointer;
-  box-shadow: 0 0 6px #D4AF3760;
+  box-shadow: 0 0 6px rgb(var(--gold-rgb) / 0.4);
 }
 .geo-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #D4AF37;
+  background: rgb(var(--gold-rgb));
   cursor: pointer;
   border: none;
-  box-shadow: 0 0 6px #D4AF3760;
+  box-shadow: 0 0 6px rgb(var(--gold-rgb) / 0.4);
 }
 
 /* Dark color-scheme for native selects and date inputs */
@@ -85,23 +222,78 @@ input[type='date'] {
   animation: mapDrift 120s ease-in-out infinite alternate;
 }
 
+/* Scrim: softly dims the dots behind the central content column and at the
+   very top/bottom, so readability never depends on what's drifting behind.
+   The map stays atmospheric at the edges of wide screens. */
+.world-map-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 38%, rgb(var(--bg-rgb) / 0.55), transparent 72%),
+    linear-gradient(to bottom, rgb(var(--bg-rgb) / 0.7), transparent 16%, transparent 82%, rgb(var(--bg-rgb) / 0.7));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .world-map-drift { animation: none; }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION — global kill-switch.
+   Users who set this OS preference get a calm, motionless interface:
+   marquee, pulses, drifts, and hover transitions all collapse to instant.
+   ════════════════════════════════════════════════════════════════════════════ */
 
-@layer utilities {
-  .gold-gradient {
-    background: linear-gradient(135deg, #EAC84E, #D4AF37, #A8890A);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .gold-border-glow {
-    box-shadow: 0 0 0 1px #D4AF3740, 0 8px 32px #D4AF3715;
-  }
-  .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:border-gold/40;
-  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PASS 2 — SIGNATURE LAYER
+   Texture, dimension, and the details that separate "designed" from "default".
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Film grain over everything. Flat fills are the #1 tell of template UI;
+   a 2.5% noise layer gives every surface microscopic life. Costs nothing —
+   it's a tiny inline SVG, fixed, non-interactive. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gradient hairline frame for hero cards — gold catching the top-left edge,
+   falling away to the normal border. The "lit from above" cue. Use sparingly:
+   one per view, on the element that matters most. Pair as "card card-premium". */
+.card-premium {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgb(var(--card-rgb)), rgb(var(--card-rgb))) padding-box,
+    linear-gradient(150deg, rgb(var(--gold-rgb) / 0.55), rgb(var(--border-rgb)) 38%, rgb(var(--gold-dark-rgb) / 0.45)) border-box;
+}
+
+/* Display numbers that emit light instead of sitting flat. */
+.text-glow-gold { text-shadow: 0 0 28px rgb(var(--gold-rgb) / 0.45); }
+.text-glow-red { text-shadow: 0 0 28px rgb(246 70 93 / 0.4); }
+.text-glow-emerald { text-shadow: 0 0 28px rgb(46 189 133 / 0.4); }
+
+/* Dimensional primary button: a top sheen so the gold reads as a lit
+   material, not a flat fill. (Plain rules after the layers so they win.) */
+.btn-gold {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 45%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+.btn-gold:hover {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 32px rgb(var(--gold-rgb) / 0.18);
 }
